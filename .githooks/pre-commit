@@ -9,3 +9,5 @@ staged=$(git diff --cached --name-only --diff-filter=ACM | grep '\.dart$' || tru
 if [ -n "$staged" ]; then
   dart format --output none --set-exit-if-changed $staged
 fi
+echo "[pre-commit] invariants check"
+python3 tool/check_invariants.py
